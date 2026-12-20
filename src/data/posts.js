@@ -1,0 +1,23 @@
+export const seedPosts = [
+  { id: 1, title: 'Homeopathy, explained: what to know before your first visit', category: 'GETTING STARTED', date: 'Jun 12, 2025', read: 7, status: 'Published', color: 'peach', image: 'photo-1544367567-0f2fcb009e0b', excerpt: 'A calm, practical introduction to the consultation, the questions you may be asked, and how to make an informed choice about your care.', body: 'Homeopathy is a system of complementary medicine developed in the late eighteenth century. Homeopathic products are often prepared through repeated dilution and shaking, and many are diluted to the point that little or none of the original substance may remain.\n\nA first consultation may include a detailed conversation about your symptoms, health history, routines, and what you hope to address. You can ask what a practitioner recommends, what evidence supports it, what it costs, and how your progress will be reviewed.\n\nEvidence for homeopathy has not shown reliable effectiveness for treating health conditions beyond placebo. If you choose to explore it, consider it alongside appropriate medical care rather than as a replacement. Share all products you use with your doctor or pharmacist, especially if you take prescribed medicines. For urgent, severe, or worsening symptoms, seek medical care promptly.' },
+  { id: 2, title: 'How to prepare for a thoughtful health consultation', category: 'WHOLE-PERSON CARE', date: 'Jun 05, 2025', read: 5, status: 'Published', color: 'green', image: 'photo-1506126613408-eca07ce68773', excerpt: 'A few simple notes can help you describe what is happening, ask clearer questions, and leave with a plan you understand.', body: 'Good care starts with a conversation. Before an appointment, write down when your concern began, what has changed, what makes it better or worse, and any medicines or supplements you use. Bring questions and, if helpful, someone you trust.\n\nAsk your practitioner to explain the options, benefits, risks, costs, and what to do if symptoms change. You deserve a clear answer and a plan that fits your needs.\n\nHomeopathic care should not delay diagnosis or treatment that has evidence of benefit. Keep your primary care team informed so they can help coordinate safe care.' },
+  { id: 3, title: 'Reading health claims with a curious, careful eye', category: 'EVIDENCE & WELLNESS', date: 'May 28, 2025', read: 6, status: 'Published', color: 'blue', image: 'photo-1500530855697-b586d89ba3ee', excerpt: 'When a wellness claim sounds certain, these questions can help you look for trustworthy evidence and make a choice that feels grounded.', body: 'Health information can be personal and persuasive. A confident story may be meaningful, but one person’s experience cannot show whether a treatment works for everyone or what caused a change.\n\nLook for independent research, transparent methods, and guidance from trusted health authorities. Be cautious when a product promises to cure many unrelated conditions, tells you to stop prescribed treatment, or asks you to act before you can ask questions.\n\nHomeopathy is not supported by reliable evidence as an effective treatment for health conditions. You can respect someone’s experience while still asking what broader studies show. A qualified healthcare professional can help you weigh options for your situation.' },
+  { id: 4, title: 'Gentle routines that support everyday wellbeing', category: 'LIVING WELL', date: 'May 19, 2025', read: 4, status: 'Published', color: 'lavender', image: 'photo-1470252649378-9c29740c9fa8', excerpt: 'Rest, connection, movement, and a little breathing room are small practices worth making space for in a busy week.', body: 'Wellbeing is shaped by ordinary moments: a steady bedtime, a nourishing meal, a walk outside, or a conversation with someone who listens. Small routines can make daily life feel more manageable.\n\nTry choosing one practice that fits your circumstances and keeping it simple. Notice how you feel, without expecting a routine to fix everything. If stress or low mood is affecting daily life, a healthcare professional can help you find support.\n\nThese everyday habits can complement healthcare, but they are not a substitute for assessment or treatment when you need it.' },
+];
+
+export const loadPosts = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('fieldnotes_posts'));
+    return Array.isArray(saved) && saved.length ? saved : seedPosts;
+  } catch {
+    return seedPosts;
+  }
+};
+
+export const savePosts = posts => localStorage.setItem('fieldnotes_posts', JSON.stringify(posts));
+
+export const prettyDate = date => new Date(`${date}T12:00:00`).toLocaleDateString('en-US', {
+  month: 'short',
+  day: '2-digit',
+  year: 'numeric',
+});
